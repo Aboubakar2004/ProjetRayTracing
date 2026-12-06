@@ -13,7 +13,8 @@ add_executable(unit_tests greeting/test_greeting.cpp math/test_vector.cpp
   material/test_shaders.cpp
   scene/test_camera.cpp
   geometry/test_plane.cpp
-  scene/test_scene.cpp)
+  scene/test_scene.cpp
+  geometry/test_triangle.cpp)
 target_link_libraries(unit_tests PRIVATE raytracer_core Catch2::Catch2WithMain)
 
 include(Catch)

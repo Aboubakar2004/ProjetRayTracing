@@ -35,6 +35,7 @@ add_library(raytracer_core
   src/scene/light.cpp
   src/scene/scene.cpp
   src/geometry/plane.cpp
+  src/geometry/triangle.cpp
   src/image/colour.cpp
   src/image/image.cpp
   src/io/png_saver.cpp
