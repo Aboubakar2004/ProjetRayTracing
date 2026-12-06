@@ -38,7 +38,7 @@ with `FetchContent` and pinned to commit `6b5799bae8a1fe3792691ef4b72ae26434c3e7
 
 ## Status
 
-Proposed
+Accepted
 
 ## Consequences
 
