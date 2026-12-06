@@ -27,6 +27,9 @@ classDiagram
         point : Vector
         normal : Vector
     }
+    class Triangle {
+        a, b, c : Vector
+    }
     class Material {
         <<interface>>
     }
@@ -58,11 +61,13 @@ classDiagram
         <<interface>>
     }
     class PngSaver
+    class JpegSaver
 
     Scene "1" *-- "1" Light : is lit by
     Scene "1" *-- "*" Shape : contains
     Shape <|-- Sphere
     Shape <|-- Plane
+    Shape <|-- Triangle
     Shape "*" o-- "1" Material : is made of
     Material <|-- FlatShader
     Material <|-- LambertShader
@@ -76,6 +81,7 @@ classDiagram
 
     Image "1" *-- "*" Colour : pixels
     ImageSaver <|-- PngSaver
+    ImageSaver <|-- JpegSaver
     ImageSaver ..> Image : saves to a file
 ```
 
@@ -83,8 +89,9 @@ classDiagram
 
 - A **scene** contains **shapes** and is lit by a **light** (a point light: a position and
   a colour).
-- A **shape** is anything a ray can hit. Today that is a **sphere** or a **plane** (the
-  floor). Adding a cylinder means adding one new kind of shape (ADR 7).
+- A **shape** is anything a ray can hit: a **sphere**, a **plane** (the floor) or a
+  **triangle** (three corners: the partner studios' sets are made of them). The
+  triangle was added in m2 as one new kind of shape, without changing the others (ADR 7).
 - Every shape **is made of** a **material**, and several shapes can share one. A material
   turns a hit and a light into a **colour**. A **flat** material always returns the same
   colour. A **Lambert** material is brighter where the surface faces the light.
@@ -93,7 +100,8 @@ classDiagram
   normal, distance t, material). The hit's material gives the pixel its colour, and a
   ray that hits nothing gives black. Axes and pixel order are fixed by ADR 6.
 - An **image** is a grid of colours, with (0, 0) at the top left. An **image saver**
-  writes it to a file. Today the only saver is the **PNG saver** (ADR 5).
+  writes it to a file: the **PNG saver** writes the exact copy (ADR 5), and the **JPEG
+  saver** writes the copy for the screening room (ADR 8).
 - A **vector** is a point or a direction in 3D. A **colour** has red, green and blue
   between 0 and 1. We keep them separate types, even though both hold three numbers,
   so that the compiler stops us from adding a colour to a position.

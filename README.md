@@ -30,8 +30,8 @@ docker run --rm -it -v "$PWD":/ws -w /ws rt-dev bash
 ```sh
 cmake --preset debug            # configure (first run downloads Catch2)
 cmake --build --preset debug    # compile
-./build/debug/render            # renders the scene to image.png
-./build/debug/render out.png    # or to another file
+./build/debug/render            # renders the scene to image.png and image.jpg
+./build/debug/render out         # or to out.png and out.jpg
 ./build/debug/hello             # prints: Hello, world! (first demo)
 ```
 
