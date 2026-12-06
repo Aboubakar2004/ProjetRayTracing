@@ -25,6 +25,10 @@ class Vector {
   // Dot product: x1*x2 + y1*y2 + z1*z2.
   double dot(const Vector& other) const;
 
+  // Cross product: a vector perpendicular to both this one and other.
+  // Its length is the area of the parallelogram they form.
+  Vector cross(const Vector& other) const;
+
   // Returns this vector divided by its length: same direction, length 1.
   // Not valid for the zero vector (its length is 0).
   Vector normalised() const;

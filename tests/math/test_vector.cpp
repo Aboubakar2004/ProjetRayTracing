@@ -62,3 +62,28 @@ TEST_CASE("the dot product sums the products of the components", "[vector]") {
 
   REQUIRE(a.dot(b) == 12);  // 1*4 + 2*(-5) + 3*6
 }
+
+TEST_CASE("the cross product of x and y is z", "[vector]") {
+  rt::Vector x(1, 0, 0);
+  rt::Vector y(0, 1, 0);
+
+  rt::Vector result = x.cross(y);
+
+  REQUIRE(result.x() == 0);
+  REQUIRE(result.y() == 0);
+  REQUIRE(result.z() == 1);
+}
+
+TEST_CASE("the cross product is perpendicular to both vectors", "[vector]") {
+  rt::Vector a(1, 2, 3);
+  rt::Vector b(4, 5, 6);
+
+  // (2*6 - 3*5, 3*4 - 1*6, 1*5 - 2*4)
+  rt::Vector result = a.cross(b);
+
+  REQUIRE(result.x() == -3);
+  REQUIRE(result.y() == 6);
+  REQUIRE(result.z() == -3);
+  REQUIRE(result.dot(a) == 0);
+  REQUIRE(result.dot(b) == 0);
+}
